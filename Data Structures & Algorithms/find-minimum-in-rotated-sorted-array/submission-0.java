@@ -1,0 +1,19 @@
+class Solution {
+    public int findMin(int[] nums) {
+        int min = Integer.MAX_VALUE;
+        int l = 0;
+        int r = nums.length - 1;
+
+        while(l <= r){
+            int mid = (l + r) / 2;
+            min = min > nums[mid] ? nums[mid] : min;
+            if(nums[mid] >= nums[l]){
+                l = mid + 1;
+            } else{
+                r = mid - 1;
+            }
+        }
+
+        return min;
+    }
+}
